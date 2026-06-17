@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Hábitos Saludables</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🖼️ Galería de Hábitos Saludables</h1>
+        <p>Conoce hábitos saludables a través de imágenes</p>
+    </header>
+
+    <nav id="menu">
+        <ul class="nav">
+
+            <li><a href="index.html">Inicio</a></li>
+
+            <li><a href="#">Alimentación</a>
+                <ul>
+                    <li><a href="frutas.html">Frutas</a></li>
+                    <li><a href="verduras.html">Verduras</a></li>
+                    <li><a href="agua.html">Agua</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#">Ejercicio</a>
+                <ul>
+                    <li><a href="cardio.html">Cardio</a></li>
+                    <li><a href="caminar.html">Caminar</a></li>
+                    <li><a href="deporte.html">Deporte</a></li>
+                    <li><a href="imc.html">Calculadora IMC</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#">Descanso</a>
+                <ul>
+                    <li><a href="dormir.html">Dormir bien</a></li>
+                    <li><a href="horarios.html">Horarios</a></li>
+                </ul>
+            </li>
+
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+
+        </ul>
+    </nav>
+
+    <section class="bienvenida">
+        <h2>🌿 Carrusel de Hábitos Saludables</h2>
+
+        <p>
+            Observa algunas imágenes relacionadas con una vida saludable,
+            alimentación sana, ejercicio y descanso.
+        </p>
+    </section>
+
+    <!-- CARRUSEL -->
+
+    <section class="galeria-section">
+
+        <div class="carrusel">
+
+            <img src="frutas.jpg" class="imagen activa" alt="Frutas saludables">
+
+            <img src="agua.jpg" class="imagen" alt="Agua saludable">
+
+            <img src="ejercicio.jpg" class="imagen" alt="Ejercicio">
+
+            <img src="dormir.jpg" class="imagen" alt="Dormir bien">
+
+            <img src="deporte.jpg" class="imagen" alt="Deporte">
+
+        </div>
+
+        <h3 id="titulo-imagen">
+            🍎 Alimentación saludable
+        </h3>
+
+    </section>
+
+  <footer>
+    <p>Hábitos Saludables | Proyecto Escolar</p>
+    <p>Elaborado por: Juan Isain Martinez Juarez</p>
+</footer>
+
+    <script>
+
+        let index = 0;
+
+        const imagenes =
+        document.querySelectorAll(".imagen");
+
+        const titulos = [
+            "🍎 Alimentación saludable",
+            "💧 Hidratación saludable",
+            "🏃 Ejercicio físico",
+            "😴 Buen descanso",
+            "⚽ Actividad deportiva"
+        ];
+
+        const titulo =
+        document.getElementById("titulo-imagen");
+
+        function mostrarImagen(){
+
+            imagenes.forEach(img =>
+                img.style.display = "none"
+            );
+
+            imagenes[index].style.display = "block";
+
+            titulo.textContent =
+            titulos[index];
+        }
+
+        function siguiente(){
+
+            index =
+            (index + 1) % imagenes.length;
+
+            mostrarImagen();
+        }
+
+        setInterval(siguiente, 3000);
+
+        mostrarImagen();
+
+    </script>
+
+</body>
+</html>
